@@ -15,8 +15,8 @@
 html,body{height:100%;overflow:hidden}html{background:#fff}
 body{margin:0;color:var(--ink);font:500 16px/1.4 Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 #app{height:100%;overflow:clip;max-width:560px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) clamp(76px,12.4vh,112px) 48px 54px;padding:max(14px,env(safe-area-inset-top,0)) 0 max(22px,env(safe-area-inset-bottom,0))}
-#bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(#fff0 0 52%,#fff 71%),var(--room,url(sprites/bg.webp?v=b78e0dd4)) 50% 0/auto max(100%,var(--rh,190vw)) no-repeat #fff}
-#bg::after{content:"";position:absolute;inset:-28px;background:var(--room,url(sprites/bg.webp?v=b78e0dd4)) 50% 0/auto max(100%,var(--rh,190vw)) no-repeat;mix-blend-mode:screen;opacity:.45;-webkit-mask:radial-gradient(60% 34% at 82% 14%,#000 30%,#0000);mask:radial-gradient(60% 34% at 82% 14%,#000 30%,#0000);animation:sun 11s ease-in-out infinite alternate}
+#bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(#fff0 0 52%,#fff 71%),var(--room,url(sprites/bg.webp?v=ebcb6ae0)) 50% 0/auto max(100%,var(--rh,190vw)) no-repeat #fff}
+#bg::after{content:"";position:absolute;inset:-28px;background:var(--room,url(sprites/bg.webp?v=ebcb6ae0)) 50% 0/auto max(100%,var(--rh,190vw)) no-repeat;mix-blend-mode:screen;opacity:.45;-webkit-mask:radial-gradient(60% 34% at 82% 14%,#000 30%,#0000);mask:radial-gradient(60% 34% at 82% 14%,#000 30%,#0000);animation:sun 11s ease-in-out infinite alternate}
 @keyframes sun{from{transform:translate(-7px,-4px) rotate(-.6deg)}to{transform:translate(9px,7px) rotate(.8deg)}}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #cv{z-index:3}
@@ -82,6 +82,7 @@ dialog #a3{font-weight:600;padding:0 0 14px}dialog #a3[hidden]{display:none}dial
 #note{display:block}#txt{display:block;width:100%;border:0;border-radius:3px;padding:18px 20px;resize:none;font:500 27px/1.15 Caveat,cursive;color:#33264a;background:#fffdf8;box-shadow:0 1px 2px #2a1a3326,0 10px 26px #4b3a8c26;rotate:-1deg;user-select:text;-webkit-user-select:text}
 #seek{display:flex;justify-content:center;gap:6px;padding-top:26px}#seek img{width:46px;height:46px;object-fit:contain;animation:seek 1.9s calc(var(--i)*.19s) ease-in-out infinite both}@keyframes seek{0%,70%,100%{transform:scale(.42);opacity:.35}30%{transform:none;opacity:1}}
 #off{list-style:none;margin:0;padding:0}#off li{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:center;padding:15px 0;border-bottom:1px solid #2a1a331f}#off li:last-child{border:0}#off b,#off strong{font:400 19px/1.25 Unbounded,Manrope,sans-serif;letter-spacing:-.03em}#off span{display:block;font-size:15px;line-height:1.35;color:var(--soft);margin-top:3px}#off strong{white-space:nowrap}#off button{padding:0 17px;border-radius:12px;background:var(--plum);color:#fff;font-weight:600}
+#card{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:6px 6px 6px 16px;border:1.5px solid #8f86a3;border-radius:12px}#card b{font:400 clamp(12px,3.6vw,16px)/1.2 Unbounded,Manrope,sans-serif;letter-spacing:-.03em;white-space:nowrap;user-select:text;-webkit-user-select:text}#card button{flex:none;min-height:44px;padding:0 14px;border-radius:9px;background:var(--mist);font-weight:600;font-size:15px}#ord button.lk{width:100%;min-height:44px;padding:0;text-decoration:underline}#ord p a{color:var(--plum);font-weight:600}.go button:disabled{opacity:.55}
 #split{display:grid;gap:4px;margin-top:20px}#split div{padding:12px 16px;border-radius:4px 14px 14px 4px;background:var(--mist)}#split div:first-child{background:var(--plum);color:#fff;border-radius:14px 4px 4px 14px}#split b{display:block;font:400 23px/1.2 Unbounded,Manrope,sans-serif;letter-spacing:-.04em}#split span{font-size:15px}
 #vine{position:relative;list-style:none;margin:2px -8px 0;padding:0;height:74px}#vine svg{position:absolute;left:0;top:8px;width:100%;height:34px;stroke-width:2.4;overflow:visible}#vine .bg{stroke:#cfd8c9}#vine .on{stroke:#6f8f5e;clip-path:inset(-6px calc(100% - var(--p)) -6px 0);animation:grow 1.2s cubic-bezier(.4,0,.2,1) backwards}#vine.still .on{animation:none}@keyframes grow{from{clip-path:inset(-6px calc(100% - var(--q)) -6px 0)}}#vine path{vector-effect:non-scaling-stroke}
 #vine li{position:absolute;top:2px;width:68px;margin-left:-34px;text-align:center;font-size:13px;line-height:1.2;color:var(--soft)}#vine i{display:block;height:46px;position:relative}#vine i::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:16px;margin:-9px 0 0 -6.5px;border-radius:50% 50% 50% 50%/64% 64% 36% 36%;background:#b7c6ab}#vine img{position:absolute;inset:0;margin:auto;width:44px;height:44px;object-fit:contain;visibility:hidden}
@@ -109,7 +110,7 @@ dialog #a3{font-weight:600;padding:0 0 14px}dialog #a3[hidden]{display:none}dial
 <div id="pn"></div>
 <div id="bar"></div>
 <section id="ord"></section>
-</div><img id="desk" src="sprites/desk.webp?v=b78e0dd4" alt="">
+</div><img id="desk" src="sprites/desk.webp?v=ebcb6ae0" alt="">
 <canvas id="cv" aria-hidden="true"></canvas>
 <dialog id="about"><p id="a1"></p><a id="a3" href="magaza.html"></a><p id="a2"></p><ul>
 <li><a href="https://sketchfab.com/3d-models/6281bf3703584323bb4d8326f1f1b59d">Rose, Heliona</a></li>
@@ -122,13 +123,15 @@ dialog #a3{font-weight:600;padding:0 0 14px}dialog #a3[hidden]{display:none}dial
 <li><a href="https://sketchfab.com/3d-models/1f051fc353e746869844ca45412c850b">Carnation, GardenBee</a></li>
 <li><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li></ul><button id="ok"></button></dialog>
 <div id="wait"><p>Çiçəklər hazırlanır…</p><progress id="pr" max="1" value="0"></progress></div>
-<script src="img1.js?v=b78e0dd4"></script>
-<script src="img2.js?v=b78e0dd4"></script>
-<script src="img3.js?v=b78e0dd4"></script>
-<script src="img4.js?v=b78e0dd4"></script>
-<script src="img5.js?v=b78e0dd4"></script>
-<script src="sprites.js?v=b78e0dd4"></script>
-<script src="order.js?v=b78e0dd4"></script>
-<script src="app.js?v=b78e0dd4"></script>
+<script src="img1.js?v=ebcb6ae0"></script>
+<script src="img2.js?v=ebcb6ae0"></script>
+<script src="img3.js?v=ebcb6ae0"></script>
+<script src="img4.js?v=ebcb6ae0"></script>
+<script src="img5.js?v=ebcb6ae0"></script>
+<script src="sprites.js?v=ebcb6ae0"></script>
+<script src="server.js?v=ebcb6ae0"></script>
+<script src="net.js?v=ebcb6ae0"></script>
+<script src="order.js?v=ebcb6ae0"></script>
+<script src="app.js?v=ebcb6ae0"></script>
 </body>
 </html>

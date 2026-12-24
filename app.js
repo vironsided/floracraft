@@ -92,7 +92,7 @@ function step(dt) {
   const land = items.filter(i => i.in > .6 && !i.out), bare = !wrap || wrap === 'none', Q = PK[cur || 'none'];
   if (land.length < 2 || mode === 'run') tw = Math.max(0, tw - dt / .5); else if (tw > 0 || (bare && !cur && land.length > 2 && (window.TIE?.jute || now > 7))) tw = calm ? 1 : Math.min(1, tw + dt / 2.8);
   if (cur && cur === tgt && Q.tie && rc[cur] && wrapT > .62) { if (!rt) rtD = mode === 'pack' && ties++ ? 1.9 : 2.8; rt = calm ? 1 : Math.min(1, rt + dt / rtD) }
-  const hug = io(cl(Math.max(tw, Q.st ? rt : 1) * 4)), sr = Math.max(.036, Math.sqrt(land.reduce((q, i) => q + SW[i.t] ** 2, 0) / 3.1)) * (1.45 - .45 * hug); tr += (sr - tr) * e;   // лента затягивается, стебли сжимаются
+  const hug = io(cl(Math.max(tw, Q.st ? rt : 1) * 4)), sr = Math.max(.027, Math.sqrt(land.reduce((q, i) => q + SW[i.t] ** 2, 0) / 3.1)) * (1.45 - .45 * hug); tr += (sr - tr) * e;   // лента затягивается, стебли сжимаются
   for (const i of items) i.tx += (i.gt * (tr - SW[i.t] / 2) - i.tx) * e;
   oy += (oyT - oy) * e; for (const k in G) G[k] += (g_[k] - G[k]) * e; ws += (wsT - ws) * e; Z += (Math.min(1.34, 1.06 / (g_.w * wsT), SH / (g_.t * wsT)) - Z) * e; S = S0 * Z;
   for (const i of items) if (!i.out) [i.gx, i.gy] = proj(i.du, i.dv);
@@ -104,7 +104,7 @@ function step(dt) {
       if (f.t >= 1) { i.fly = null; if (i.out) i.dead = 1; else { i.in = 1; i.b = 0; push(i); f.done?.() } }
       continue;
     }
-    const drag = i.drag, kx = drag ? 260 : 46, dm = drag ? 26 : 9.6, X = drag ? drag.x : i.gx, Y = drag ? drag.y : i.gy;
+    const drag = i.drag, far = drag ? cl((Math.hypot(drag.x - i.gx, drag.y - i.gy) - .16) / .3) : 0; i.pull = (i.pull || 0) + (far - (i.pull || 0)) * Math.min(1, dt * 7); const kx = drag ? 260 : 46, dm = drag ? 26 : 9.6, X = drag ? drag.x : i.gx, Y = drag ? drag.y : i.gy;
     i.vx += ((X - i.x) * kx - i.vx * dm) * dt; i.vy += ((Y - i.y) * kx - i.vy * dm) * dt; i.x += i.vx * dt; i.y += i.vy * dt;
     const R = drag ? cl(i.vx * .12, -.4, .4) : rotOf(i); i.r += (R - i.r) * Math.min(1, dt * 12); i.s += ((drag ? 1.07 : 1) - i.s) * Math.min(1, dt * 9); i.a = 1; if (i.b < 1) i.b = Math.min(1, i.b + dt / 1.1);
   }
@@ -143,14 +143,20 @@ function tinyOf(n) {   // маленькая копия спрайта для м
 }
 function prune() { for (const k in tint) if (Object.keys(tint).length > 14) delete tint[k] }
 const X = x => ox + x * S, Y = y => oy - y * S, tieY = () => G.y0 * ws;
-function stem(i, sway, al) {   // стебель идёт от головки к перевязке и ниже немного расходится
-  const n = `st_${i.t}_${i.v}`, m = M[n], F = fitted(n); if (!F || al <= .01) return; const k = K[i.t].k * S / m.ppu * i.s, u = F.k, hx = m.head[0], hy = m.head[1], cut = Math.min(m.foot[1] - 4, hy + K[i.t].neck * m.ppu), full = m.foot[1] - hy;
-  const dx = i.x - i.tx, dy = i.y - tieY(), dist = Math.hypot(dx, dy) * S / k, dir = Math.atan2(dx, Math.max(.08, dy)), q = io(i.in), len = lerp(full, dist, q), ta = Math.atan2(m.foot[0] - hx, full) * .9, strip = (y, L, sy, sh) => g.drawImage(F.c, 0, sy * u, m.w * u, sh * u, -hx, y, m.w, L);
-  g.save(); g.globalAlpha = i.a * al; g.translate(X(i.x), Y(i.y)); g.rotate(lerp(i.r, dir, q) + sway * .5 + ta); g.scale(k, k);
-  if (len <= cut - hy) strip(0, len, hy, len); else { strip(0, cut - hy, hy, cut - hy); strip(cut - hy - 1 / u, len - (cut - hy) + 1 / u, cut, m.foot[1] - cut) }
-  g.restore(); if (q < .05) return;
-  g.save(); g.globalAlpha = i.a * al * q; g.translate(X(i.tx), Y(tieY())); g.rotate(dir * .50 + ta); g.scale(k, k); g.translate(hx - lerp(hx, m.foot[0], .8), 0); const L = (.40 + i.cut * .5) * ws * S / k; strip(-3 / u, L, cut + (m.foot[1] - cut) * .2, (m.foot[1] - cut) * .8); g.restore();
+function stem(i, sway, al) {   // один гибкий стебель: от головки через перевязку до среза, без стыков. free: стебель вынут из букета и висит под цветком
+  const n = `st_${i.t}_${i.v}`, m = M[n], F = fitted(n); if (!F || al <= .01) return; const k = K[i.t].k * S / m.ppu * i.s, u = F.k, hy = m.head[1], fy = m.foot[1] - 2, cut = Math.min(fy - 4, hy + K[i.t].neck * m.ppu), q = held(i);
+  const hx = X(i.x), hY = Y(i.y), full = (fy - hy) * k, dir = Math.atan2(i.x - i.tx, Math.max(.08, i.y - tieY())) * .5, L = (.40 + i.cut * .5) * ws * S, fr = i.r + sway, fx = -Math.sin(fr) * full, fY = Math.cos(fr) * full;
+  let jx = X(i.tx), jy = Y(tieY()), ex = jx - Math.sin(dir) * L, ey = jy + Math.cos(dir) * L; if (q < 1) { jx = lerp(hx + fx * .6, jx, q); jy = lerp(hY + fY * .6, jy, q); ex = lerp(hx + fx, ex, q); ey = lerp(hY + fY, ey, q) }
+  const a = Math.max(2, Math.hypot(jx - hx, jy - hY)), c = Math.max(2, Math.hypot(ex - jx, ey - jy)), ax = (jx - hx) / a, ay = (jy - hY) / a, cx = (ex - jx) / c, cy = (ey - jy) / c, bend = Math.abs(ax * cy - ay * cx), r = Math.min(a * .5, c * .6, .2 * S), T = a + c, nk = Math.min((cut - hy) * k, a * .92);
+  // путь: прямая, плавный изгиб у перевязки, прямая. at_(s) даёт точку, cr(s) направление, row(s) строку картинки
+  const at_ = s => { if (s <= a - r) return [hx + ax * s, hY + ay * s]; if (s >= a + r) return [jx + cx * (s - a), jy + cy * (s - a)]; const v = (s - a + r) / (2 * r), w = 1 - v; return [w * w * (jx - ax * r) + 2 * w * v * jx + v * v * (jx + cx * r), w * w * (jy - ay * r) + 2 * w * v * jy + v * v * (jy + cy * r)] };
+  const cr = s => { const v = cl((s - a + r) / (2 * r)), x = lerp(ax, cx, v), y = lerp(ay, cy, v), l = Math.hypot(x, y) || 1; return [x / l, y / l] }, row = s => s < nk ? hy + s / nk * (cut - hy) : cut + (s - nk) / (T - nk) * (fy - cut), mid_ = y => m.c[0] + m.c[1] * (y - m.foot[1]);
+  const N = bend < .012 ? 1 : Math.min(9, 3 + Math.ceil(bend * 14)), P = [0, nk, T]; for (let j = 0; j <= N; j++) P.push(a - r + 2 * r * j / N); P.sort((x, y) => x - y); g.globalAlpha = i.a * al;
+  for (let j = 0; j < P.length - 1; j++) { const s0 = P[j], s1 = P[j + 1]; if (s1 - s0 < .4) { P[j + 1] = s0; continue } const [x0, y0] = at_(s0), [x1, y1] = at_(s1), [tx, ty] = cr((s0 + s1) / 2), r0 = row(s0), r1 = row(s1), c0 = mid_(r0), c1 = mid_(r1), vx = (x1 - x0 - ty * k * (c1 - c0)) / (r1 - r0), vy = (y1 - y0 + tx * k * (c1 - c0)) / (r1 - r0), o = j < P.length - 2 ? .9 / Math.hypot(vx, vy) : 0;
+    g.save(); g.transform(ty * k, -tx * k, vx, vy, x0 - ty * k * c0 - vx * r0, y0 + tx * k * c0 - vy * r0); g.drawImage(F.c, 0, r0 * u, m.w * u, (r1 - r0 + o) * u, 0, r0, m.w, r1 - r0 + o); g.restore() }
+  g.globalAlpha = 1;
 }
+const held = i => io(i.in) * (1 - io(i.out ? 0 : i.pull || 0));   // 1: стебель в пучке, 0: цветок в руке
 function bloomHead(i, sway) {
   const n = name(i), m = M[n], F = fitted(n); if (!F) return; const k = K[i.t].k * S / m.ppu * i.s * bloom(i), hx = m.head[0], hy = m.head[1], fl = isHead(i) && !K[i.t].rot && i.id % 2 ? -1 : 1, back = 1 - .10 * i.in * cl(i.dv / Math.max(.2, Rd));
   g.save(); g.translate(X(i.x), Y(i.y)); g.rotate(i.r + sway); g.scale(k * fl, k * (isHead(i) ? back : 1)); g.globalAlpha = i.a;
@@ -186,10 +192,10 @@ function draw() {
   g.save(); g.translate(X(0), Y(0)); g.rotate(br); g.translate(-X(0), -Y(0));
   const TJ = ['j', 0, 0, 0], ja = 1 - cl(wrapT * 4), rib = cur && P_.tie && rc[cur] ? hue(cur, 'r') : 0; if (rib) knot('B', P_.tie, rt, rib, cl(p3 * 4)); knot('B', TJ, tw, null, ja);
   if (cur) P_.b.forEach(([n, r, dy = 0, k = 1]) => part(n, hue(cur, r), 0, dy, k * lerp(low ? .94 : .82, 1, io(p1)), cl(p1 * 2.4), 0, (1 - io(p1)) * S * .45));
-  const top = [], gr = [], hd = []; for (const i of items) (i.in < .02 ? top : isG(i) && !i.pin ? gr : hd).push(i);
+  const top = [], gr = [], hd = []; for (const i of items) (i.in < .02 || i.pull > .5 ? top : isG(i) && !i.pin ? gr : hd).push(i);
   const z = i => (i.drag || (i.fly && i.fly.t < .5 && !i.out)) ? 9 : -i.y + (i.b < 1 ? .02 : 0); gr.sort((a, b) => b.dv - a.dv || a.id - b.id); hd.sort((a, b) => z(a) - z(b) || a.id - b.id);
   const sw = i => calm ? 0 : Math.sin(now * 1.15 + i.ph) * .012 + gust(i.x) * (.022 + .012 * Math.sin(now * 3.1 + i.ph)), al = P_.st ? 1 : 1 - io(cl(wrapT * 2.2));
-  [...gr, ...hd].forEach(i => stem(i, sw(i), Math.max(al, i.drag ? 1 : 0, 1 - i.in)));
+  [...gr, ...hd].forEach(i => stem(i, sw(i), Math.max(al, 1 - held(i))));
   knot('F', TJ, tw, null, ja);
   gr.forEach(i => bloomHead(i, sw(i))); hd.forEach(i => bloomHead(i, sw(i)));
   if (cur) { P_.f.forEach(([n, r, dy = 0, k = 1]) => part(n, hue(cur, r), 0, dy, k * lerp(.88, 1, io(p2)), cl(p2 * 2.4), 0, (1 - io(p2)) * S * .45)); if (P_.bow && rc[cur]) { const [n, x, y, k] = P_.bow; part(n, hue(cur, 'r'), x, y, (.25 + .75 * spring(p3)) * k, cl(p3 * 4), (1 - spring(p3)) * -.12) } if (rib) knot('F', P_.tie, rt, rib, cl(p3 * 4)) }
@@ -350,11 +356,11 @@ const up = e => { if (!P || e.pointerId !== P.id) return; const q = P; P = null;
 addEventListener('pointerup', up); addEventListener('pointercancel', up); $('tray').oncontextmenu = e => e.preventDefault();
 window.__fc = { get items() { return items }, get wrapT() { return wrapT }, get tw() { return tw }, set tw(v) { tw = v }, get rt() { return rt }, set rt(v) { rt = v }, get tied() { const q = PK[cur || 'none']; return cur ? !q.tie || !rc[cur] || rt === 1 : tw === 1 || count() < 3 }, get mode() { return mode }, get sel() { return sel }, get wrap() { return wrap }, get cur() { return cur }, get pc() { return pc }, get rc() { return rc }, get pfoc() { return pfoc }, get ws() { return ws }, PK, K, packs, choose, flowers, get foc() { return foc }, get geo() { return { S, ox, oy, D } }, auto, skip };
 // ---------- загрузка ----------
-(async () => { for (const k of ['jute', 'satin', 'wide']) if (!window.TIE?.[k]) await new Promise(r => { const e = document.createElement('script'); e.src = `tie/${k}.js?v=b78e0dd4`; e.onload = e.onerror = r; document.head.append(e) }) })();   // кадры завязывания грузим по очереди, пока человек собирает
+(async () => { for (const k of ['jute', 'satin', 'wide']) if (!window.TIE?.[k]) await new Promise(r => { const e = document.createElement('script'); e.src = `tie/${k}.js?v=ebcb6ae0`; e.onload = e.onerror = r; document.head.append(e) }) })();   // кадры завязывания грузим по очереди, пока человек собирает
 (async () => { ui(); $('wait').firstChild.textContent = t().wait; const L = []; for (const n in M) { L.push(n); if (M[n].sh) L.push(n + '_s') } let d = 0;
   await Promise.all(L.map(async n => { const i = new Image(); i.src = SRC(n); try { await i.decode() } catch { await new Promise(r => { i.onload = i.onerror = r; if (i.complete) r() }) } img[n] = i; $('pr').value = ++d / L.length }));
   size(); addEventListener('resize', size); $('wait').classList.add('off'); requestAnimationFrame(frame); setTimeout(() => { for (const n of new Set([...Object.values(PK).flatMap(q => [...q.b, ...q.f, ...(q.bow ? [q.bow] : []), ...(q.tie ? ends(q).map(n => [n]) : [])].map(l => l[0])), ...MINI.map(q => q[2]), 'st_rose_0', 'p_tjF', 'p_tjB'])) jobs.push(() => tinyOf(n)) }, 3200);
   // открываем уже начатым: маленький букет, который можно продолжать; после обновления страницы возвращаем свой
   const hot = window.claude?.hot; hot?.snapshot?.(ser);
-  const start = async d => { if (d?.i?.length) return restore(JSON.stringify(d)); for (const q of [['euc'], ['euc'], ['peo', 'pink'], ['rose', 'white'], ['rose', 'lilac'], ['peo', 'white'], ['euc'], ['rose', 'pink'], ['chr', 'white'], ['gyps'], ['rose', 'lilac'], ['rose', 'white'], ['euc'], ['rose', 'pink'], ['gyps']]) { put(q[0], q[1], { d: 1.3 }); await wait(140) } focus('peo'); ui() }; hot?.ready ? hot.ready(start) : start(hot?.data) })();
+  const start = async d => { const back = Order.saved(); if (back) { restore(back.q.state); mode = 'order'; run++; $('app').classList.add('ord'); Order.resume(back); place(); return } if (d?.i?.length) return restore(JSON.stringify(d)); for (const q of [['euc'], ['euc'], ['peo', 'pink'], ['rose', 'white'], ['rose', 'lilac'], ['peo', 'white'], ['euc'], ['rose', 'pink'], ['chr', 'white'], ['gyps'], ['rose', 'lilac'], ['rose', 'white'], ['euc'], ['rose', 'pink'], ['gyps']]) { put(q[0], q[1], { d: 1.3 }); await wait(140) } focus('peo'); ui() }; hot?.ready ? hot.ready(start) : start(hot?.data) })();
 }
