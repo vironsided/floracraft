@@ -30,8 +30,8 @@ label{display:block;margin-top:12px;font-weight:600}input{display:block;width:10
 <div class="row"><button class="main">Добавить</button></div></form></details>
 <h2>Заказы</h2><div id="orders"></div>
 </main>
-<script src="server.js?v=26b93f55"></script>
-<script src="net.js?v=26b93f55"></script>
+<script src="server.js?v=c1d9b411"></script>
+<script src="net.js?v=c1d9b411"></script>
 <script>
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); let key = '';
 try { const m = location.hash.match(/k=([\w-]{8,80})/); if (m) { localStorage.fcBoss = m[1]; history.replaceState(null, '', location.pathname) } key = localStorage.fcBoss || '' } catch {}
