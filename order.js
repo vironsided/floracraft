@@ -10,7 +10,7 @@ const T = {
   sent: 'Sifariş yoxlanılmış mağazalara göndərildi', took: s => `“${s}” sifarişi qəbul etdi`, offN: b => `${b} manata sizə iki mağaza cavab verdi`, peoA: 'Pionlar qışda bahadır, tərkib dəyişmir', genA: 'Tərkib olduğu kimi qalır', peoB: 'Pionun yerinə iri qızılgül qoyaram', genB: 'Bir neçə budaq az olacaq', pick: 'Seç',
   half: (a, b) => `Mağaza çiçəkləri ödənişdən sonra alır. Qalan ${b} manatı buketi alanda verirsiniz.`, total: 'Buketin qiyməti', now: 'İndi', later: 'Sonra', cardN: 'Burada mağazanın kart nömrəsi görünəcək', paid: 'Ödədim',
   making: s => `“${s}” çiçəkləri seçir`, tying: 'Lenti bağlayır və foto çəkir', fixing: 'Florist düzəliş edir', look: 'Bu foto necədir? Bəyənsəniz, göndəririk', look2: 'Düzəlişdən sonra belə oldu', like: 'Bəyəndim', bad: 'Düzəliş var', fixes: { green: 'Daha çox yaşıllıq', air: 'Daha yüngül olsun', rib: 'Lent başqa rəngdə' }, fixP: 'Öz sözlərinizlə yazın', send: 'Göndər', needF: 'Bir düzəliş seçin və ya yazın',
-  come: (d, h) => `Kuryer ${d} saat ${h} arası gələcək`, ready: (d, h) => `${d}, saat ${h} arası götürə bilərsiniz`, rest: b => `Qalan ödəniş: ${b} ₼`, thanks: 'Sevinc gətirsin!', again: 'Yeni buket', steps: ['Qəbul', 'Ödəniş', 'Foto', 'Yolda', 'Çatdı'], stepsP: ['Qəbul', 'Ödəniş', 'Foto', 'Hazır', 'Alındı'], demo: 'Prototip: mağazalar və cavablar nümunədir, sifariş heç yerə getmir' },
+  come: (d, h) => `Kuryer ${d} saat ${h} arası gələcək`, ready: (d, h) => `${d}, saat ${h} arası götürə bilərsiniz`, rest: b => `Qalan ödəniş: ${b} ₼`, thanks: 'Sevinc gətirsin!', again: 'Yeni buket', shop: 'Bu sifarişi mağaza necə görür?', steps: ['Qəbul', 'Ödəniş', 'Foto', 'Yolda', 'Çatdı'], stepsP: ['Qəbul', 'Ödəniş', 'Foto', 'Hazır', 'Alındı'], demo: 'Prototip: mağazalar və cavablar nümunədir, sifariş heç yerə getmir' },
  ru: { budget: 'Ваш бюджет', where: 'Доставка', card: 'Открытка', search: 'Ищем флориста', offers: 'Есть предложения', pay: 'Предоплата', make: 'Букет собирают', photo: 'Ваш букет готов', fix: 'Что поправить?', way: 'Букет в пути', wait: 'Букет ждёт вас', end: 'Букет доставлен', endP: 'Букет у вас',
   next: 'Дальше', find: 'Найти флориста', back: 'Назад', close: 'Выйти из заказа', less: 'На 5 манатов меньше', more: 'На 5 манатов больше',
   enough: p => `Этот букет стоит около ${p} ₼, бюджета хватает`, low: p => `Этот букет стоит около ${p} ₼. Магазин может предложить свою цену`, tiny: p => `Этот букет стоит около ${p} ₼. За такую сумму он будет заметно меньше`,
@@ -19,7 +19,7 @@ const T = {
   sent: 'Заказ отправлен проверенным магазинам', took: s => `Заказ принял магазин «${s}»`, offN: b => `На ваши ${b} ₼ ответили два магазина`, peoA: 'Пионы зимой дороже, состав не меняю', genA: 'Состав остаётся как на эскизе', peoB: 'Вместо пионов поставлю крупные розы', genB: 'Будет на несколько стеблей меньше', pick: 'Выбрать',
   half: (a, b) => `Магазин закупит цветы после предоплаты. Остальные ${b} ₼ отдадите, когда получите букет.`, total: 'Цена букета', now: 'Сейчас', later: 'Потом', cardN: 'Здесь появится номер карты магазина', paid: 'Оплачено',
   making: s => `«${s}» выбирает цветы`, tying: 'Завязывает ленту и делает фото', fixing: 'Флорист поправляет букет', look: 'Как вам? Если нравится, отправляем', look2: 'Вот что получилось после правки', like: 'Нравится', bad: 'Есть замечание', fixes: { green: 'Больше зелени', air: 'Больше воздуха', rib: 'Другой цвет ленты' }, fixP: 'Напишите своими словами', send: 'Отправить', needF: 'Выберите правку или напишите её',
-  come: (d, h) => `Курьер приедет ${d}, ${h}`, ready: (d, h) => `Можно забрать ${d}, ${h}`, rest: b => `Осталось отдать: ${b} ₼`, thanks: 'Пусть порадует!', again: 'Новый букет', steps: ['Принят', 'Оплата', 'Фото', 'В пути', 'Вручён'], stepsP: ['Принят', 'Оплата', 'Фото', 'Готов', 'Вручён'], demo: 'Прототип: магазины и ответы для примера, заказ никуда не уходит' } };
+  come: (d, h) => `Курьер приедет ${d}, ${h}`, ready: (d, h) => `Можно забрать ${d}, ${h}`, rest: b => `Осталось отдать: ${b} ₼`, thanks: 'Пусть порадует!', again: 'Новый букет', shop: 'Как этот заказ видит магазин?', steps: ['Принят', 'Оплата', 'Фото', 'В пути', 'Вручён'], stepsP: ['Принят', 'Оплата', 'Фото', 'Готов', 'Вручён'], demo: 'Прототип: магазины и ответы для примера, заказ никуда не уходит' } };
 const REG = [['Binəqədi', 'Бинагади'], ['Xətai', 'Хатаи'], ['Xəzər', 'Хазар'], ['Nərimanov', 'Нариманов'], ['Nəsimi', 'Насими'], ['Nizami', 'Низами'], ['Pirallahı', 'Пираллахи'], ['Qaradağ', 'Гарадаг'], ['Sabunçu', 'Сабунчу'], ['Səbail', 'Сабаил'], ['Suraxanı', 'Сураханы'], ['Yasamal', 'Ясамал']];
 const SLOT = [10, 12, 14, 16, 18, 20], SHOPS = ['Gülşən', 'Nərgiz'];
 let q = null, d = null, tok = 0, last = '';
@@ -45,7 +45,7 @@ const V = {   // шаг: [заголовок, пояснение, тело, кн
   photo: () => [t().photo, d.fixed ? t().look2 : t().look, vine(), [['fix', t().bad], ['like', t().like, 1]]],
   fix: () => [t().fix, '', `${chips('fx', Object.entries(t().fixes).filter(([k]) => k !== 'rib' || d.tie), d.fx, 1)}<label class="fl"><textarea id="fxt" rows="2" maxlength="200" placeholder="${t().fixP}" aria-label="${t().fixP}">${esc(d.fxt)}</textarea></label><p class="sm" id="er"></p>`, [['send', t().send, 1]]],
   way: () => [d.pick ? t().wait : t().way, (w => w[0].toUpperCase() + w.slice(1))((d.pick ? t().ready : t().come)(dayName(d.day).toLowerCase(), hours(d.slot))), `${vine()}<p>${t().rest(d.price - first())}</p>`, []],
-  end: () => [d.pick ? t().endP : t().end, t().thanks, vine(), [['again', t().again, 1]]] };
+  end: () => [d.pick ? t().endP : t().end, t().thanks, vine() + (location.protocol === 'file:' ? '' : `<a class="lk" href="magaza.html">${t().shop}</a>`), [['again', t().again, 1]]] };
 const hint = () => d.budget >= q.price * .95 ? t().enough(q.price) : d.budget >= q.price * .6 ? t().low(q.price) : t().tiny(q.price);
 function show() {
   if (!d) return; const [h, say, body, btn] = V[d.step](), o = $('ord'), y = o.querySelector('.in')?.scrollTop || 0, same = last === d.step; last = d.step;
@@ -63,7 +63,11 @@ function snapPhoto() {   // «фото от магазина»: букет на 
   c.setAttribute('role', 'img'); c.ariaLabel = t().photo; return c;
 }
 function take(shop, price) { d.shop = shop; d.price = price; d.done = 1; FC.buzz([10, 60, 14]); go('pay') }
+function keep() {   // этот же заказ увидит экран магазина (magaza.html) на этом телефоне; никуда не отправляется
+  try { const c = FC.photo(480, 600); localStorage.fcOrder = JSON.stringify({ at: Date.now(), img: c.toDataURL('image/webp', .8), w: q.w, p: q.p, r: q.r, items: q.items, n: q.n, price: q.price, budget: d.budget, day: d.day, slot: d.slot, pick: d.pick, reg: d.pick ? '' : REG[+d.reg][0], regRu: d.pick ? '' : REG[+d.reg][1], addr: d.addr, text: d.text.trim(), wish: d.wish.trim() }) } catch {}
+}
 function find() {
+  keep();
   go('search'); run([3600, () => { if (d.budget >= q.price * .95) return take(SHOPS[0], d.budget); const p = q.has('peo'), hi = Math.max(d.budget + 5, Math.round(q.price * 1.02)); d.offers = [{ shop: SHOPS[0], price: hi, why: p ? 'peoA' : 'genA' }, { shop: SHOPS[1], price: d.budget, why: p ? 'peoB' : 'genB' }]; FC.buzz(10); go('offers') }]);
 }
 function make() { d.phase = 0; go('make'); run([2600, () => { d.phase = 1; show() }], [2600, () => { d.pic = snapPhoto(); d.done = 2; FC.buzz([10, 60, 14]); go('photo') }]) }
