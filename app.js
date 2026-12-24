@@ -1,11 +1,11 @@
 {
-const $ = id => document.getElementById(id), M = window.SPRITES, cv = $('cv'), g = cv.getContext('2d'), stage = $('stage');
+const $ = id => document.getElementById(id), M = window.SPRITES, cv = $('cv'), stage = $('stage'); let g = cv.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = {
- az: { title: 'Buketiniz', rose: 'Qızılgül', peo: 'Pion', hyd: 'Hortenziya', scan: 'Bağ gülü', tul: 'Lalə', chr: 'Xrizantema', orc: 'Orxideya', car: 'Qərənfil', eus: 'Eustoma', sun: 'Günəbaxan', lil: 'Zanbaq', gyps: 'Gipsofila', euc: 'Evkalipt', ai: 'Mənim üçün yığ', wrap: 'Bük', pack: 'Qablaşdırma', done: 'Hazırdır', color: 'Rəng', rib: 'Lent', del: 'Çıxar', skip: 'Keç', about: 'Bu prototipdir: qiymətlər nümunədir, “Mənim üçün yığ” hazır ssenari ilə işləyir.', by: '3D çiçəklərin müəllifləri (lisenziya CC BY 4.0, rəngi və forması dəyişdirilib):', ok: 'Bağla', undo: 'Geri al', clear: 'Təmizlə', wait: 'Çiçəklər hazırlanır…',
+ az: { title: 'Buketiniz', rose: 'Qızılgül', peo: 'Pion', hyd: 'Hortenziya', scan: 'Bağ gülü', tul: 'Lalə', chr: 'Xrizantema', orc: 'Orxideya', car: 'Qərənfil', eus: 'Eustoma', sun: 'Günəbaxan', lil: 'Zanbaq', gyps: 'Gipsofila', euc: 'Evkalipt', ai: 'Mənim üçün yığ', wrap: 'Bük', pack: 'Qablaşdırma', done: 'Hazırdır', buy: 'Sifariş et', color: 'Rəng', rib: 'Lent', del: 'Çıxar', skip: 'Keç', about: 'Bu prototipdir: qiymətlər nümunədir, “Mənim üçün yığ” hazır ssenari ilə işləyir.', by: '3D çiçəklərin müəllifləri (lisenziya CC BY 4.0, rəngi və forması dəyişdirilib):', ok: 'Bağla', undo: 'Geri al', clear: 'Təmizlə', wait: 'Çiçəklər hazırlanır…',
   hint: 'Çiçəyə toxunun və ya onu buketə çəkin', edit: 'Rəngini dəyişin və ya yerini çəkin', full: 'Buket doludur: bir çiçək çıxarın', sum: (n, p) => `${n} budaq, təxminən ${p} ₼`,
   occ: ['Ad günü', 'Görüş', 'Yubiley'], ask: 'Hansı münasibət üçün?', back: 'Geri', say: { green: 'Əvvəlcə yaşıl fon', heart: 'Ortaya ən gözəl çiçək', side: 'Ətrafına digər çiçəklər', air: 'Gipsofila yüngüllük verir', swap: 'Bu ikisi yer dəyişsə, daha yaxşıdır', wrap: 'Bükürük və lent bağlayırıq', box: 'Qutuya düzürük', done: 'Buketiniz hazırdır' } },
- ru: { title: 'Ваш букет', rose: 'Роза', peo: 'Пион', hyd: 'Гортензия', scan: 'Садовая', tul: 'Тюльпан', chr: 'Хризантема', orc: 'Орхидея', car: 'Гвоздика', eus: 'Эустома', sun: 'Подсолнух', lil: 'Лилия', gyps: 'Гипсофила', euc: 'Эвкалипт', ai: 'Собери за меня', wrap: 'Завернуть', pack: 'Упаковка', done: 'Готово', color: 'Цвет', rib: 'Лента', del: 'Убрать', skip: 'Пропустить', about: 'Это прототип: цены для примера, «Собери за меня» работает по готовому сценарию.', by: 'Авторы 3D-цветов (лицензия CC BY 4.0, цвет и форма изменены):', ok: 'Закрыть', undo: 'Отменить', clear: 'Очистить', wait: 'Готовим цветы…',
+ ru: { title: 'Ваш букет', rose: 'Роза', peo: 'Пион', hyd: 'Гортензия', scan: 'Садовая', tul: 'Тюльпан', chr: 'Хризантема', orc: 'Орхидея', car: 'Гвоздика', eus: 'Эустома', sun: 'Подсолнух', lil: 'Лилия', gyps: 'Гипсофила', euc: 'Эвкалипт', ai: 'Собери за меня', wrap: 'Завернуть', pack: 'Упаковка', done: 'Готово', buy: 'Заказать', color: 'Цвет', rib: 'Лента', del: 'Убрать', skip: 'Пропустить', about: 'Это прототип: цены для примера, «Собери за меня» работает по готовому сценарию.', by: 'Авторы 3D-цветов (лицензия CC BY 4.0, цвет и форма изменены):', ok: 'Закрыть', undo: 'Отменить', clear: 'Очистить', wait: 'Готовим цветы…',
   hint: 'Коснитесь цветка или перетащите его в букет', edit: 'Смените цвет или перетащите цветок', full: 'Букет полный: уберите один цветок', sum: (n, p) => `Стеблей: ${n}, около ${p} ₼`,
   occ: ['День рождения', 'Свидание', 'Юбилей'], ask: 'По какому поводу?', back: 'Назад', say: { green: 'Сначала зелёный фон', heart: 'В центр самый красивый цветок', side: 'Вокруг него остальные', air: 'Гипсофила добавит воздуха', swap: 'Эти два лучше поменять местами', wrap: 'Заворачиваем и завязываем ленту', box: 'Ставим в коробку', done: 'Ваш букет готов' } } };
 let lang = 'az'; try { lang = localStorage.fcLang === 'ru' ? 'ru' : 'az' } catch {}
@@ -24,30 +24,31 @@ const C = { milk: ['#f5f1ec', 'süd rəngi', 'молочный'], white: ['#fbf9
 const RIB = ['white', 'blush', 'red', 'wine', 'black', 'gold', 'olive', 'sky', 'lilac'], FILM = ['lilac', 'blush', 'milk', 'peach', 'mint', 'sky', 'hot', 'wine', 'black'];
 // geo: y0 высота перевязки над полом, zc плоскость цветов, h выпуклость, le наклон к зрителю, el угол взгляда, R радиус места под цветы, ax/ay форма, w и t габариты, gw тень на полу
 const RW = { y0: .50, zc: .74, h: .36, le: 22, el: 14, R: .70, ax: 1, ay: 1, hz: 0, w: .93, t: 1.80, gw: .42 }, TIE = { y0: .60, zc: .70, h: .36, le: 14, el: 14, R: .66, ax: 1, ay: 1, hz: 0, w: .86, t: 1.92, gw: .34 }, BOX = { y0: .13, zc: .86, h: .40, le: 6, el: 14, R: .66, ax: 1, ay: 1, hz: 0, w: .84, t: 1.72, gw: .86 };
-// b задние слои, f передние: [спрайт, роль цвета]. c цвет упаковки, i внутренний слой, r лента. st: стебли видны. bow: [спрайт, x, y, масштаб]
+// b задние слои, f передние: [спрайт, роль цвета]. c цвет упаковки, i внутренний слой, r лента. st: стебли видны. bow: готовый бант-наклейка [спрайт, x, y, масштаб]
+// tie: лента обматывается и завязывается [вид: s узкая, w широкая вокруг коробки, j шпагат; x, y, масштаб (0: по толщине пучка), поворот, сжатие по ширине]
 const PK = {
   none: { az: 'Qablaşdırmasız', ru: 'Без упаковки', p: 0, g: TIE, b: [], f: [], st: 1 },
-  lent: { az: 'Yalnız lent', ru: 'Только лента', p: 3, g: TIE, b: [], f: [], st: 1, rib: 'blush', bow: ['p_satin', 0, .02, .84] },
-  film: { az: 'Dairəvi plyonka', ru: 'Круглая плёнка', p: 6, g: RW, b: [['p_filmB', 'c']], f: [['p_filmF', 'c']], c: FILM, def: 'black', rib: 'red', bow: ['p_satin', 0, 0, .84] },
-  duo: { az: 'İki qat plyonka', ru: 'Плёнка в два слоя', p: 7, g: RW, b: [['p_filmB', 'c'], ['p_tisB', 'i', 0, .95]], f: [['p_tisF', 'i', .055, .97], ['p_filmF', 'c']], c: FILM, def: 'lilac', rib: 'white', bow: ['p_satin', 0, 0, .84] },
-  kor: { az: 'Koreya üslubu', ru: 'Корейская', p: 9, g: { ...RW, y0: .44, h: .34, w: 1.0, t: 2.02, gw: .30 }, b: [['p_koraB', 'c'], ['p_korbB', 'l']], f: [['p_korbF', 'l'], ['p_koraF', 'c']], c: FILM, def: 'blush', rib: 'white', st: 1, bow: ['p_satin', 0, 0, .80] },
-  ple: { az: 'Plisse', ru: 'Плиссе веером', p: 9, g: { ...RW, w: 1.10, t: 1.92 }, b: [['p_pleB', 'c']], f: [['p_pleF', 'c']], c: FILM, def: 'lilac', rib: 'lilac', bow: ['p_satin', 0, 0, .84] },
-  kra: { az: 'Kraft kağız', ru: 'Крафт', p: 5, g: { ...RW, w: .96, t: 1.95 }, b: [['p_kraB', 'c']], f: [['p_kraF', 'c']], c: ['kraft', 'white', 'brown', 'black'], def: 'kraft', rib: 'white', bow: ['p_satin', 0, 0, .84] },
-  clr: { az: 'Şəffaf plyonka', ru: 'Прозрачная', p: 5, g: { ...RW, y0: .54, w: .95, t: 1.9, gw: .30 }, b: [['p_clrB', 'c']], f: [['p_clrF', 'c']], c: ['white', 'blush', 'lilac', 'sky'], def: 'white', rib: 'gold', st: 1, bow: ['p_satin', 0, 0, .84] },
-  con: { az: 'Konus', ru: 'Кулёк', p: 5, g: { ...RW, y0: .42, zc: 1.02, h: .22, le: 12, R: .47, w: .64, t: 2.26, gw: .34, gr: .62 }, b: [['p_conB', 'c']], f: [['p_conF', 'c']], c: ['sage', 'milk', 'blush', 'kraft', 'lilac', 'black'], def: 'sage', rib: 'gold', bow: ['p_satin', 0, 0, .74] },
-  news: { az: 'Qəzet naxışı', ru: 'Газетный принт', p: 5, g: { ...RW, y0: .42, zc: 1.02, h: .22, le: 12, R: .47, w: .64, t: 2.26, gw: .34, gr: .62 }, b: [['p_newsB', 'c']], f: [['p_newsF', 'c']], c: ['white', 'blush', 'kraft', 'sky'], def: 'blush', rib: 'wine', bow: ['p_satin', 0, 0, .74] },
+  lent: { az: 'Yalnız lent', ru: 'Только лента', p: 3, g: TIE, b: [], f: [], st: 1, rib: 'blush', tie: ['s', 0, 0, 0] },
+  film: { az: 'Dairəvi plyonka', ru: 'Круглая плёнка', p: 6, g: RW, b: [['p_filmB', 'c']], f: [['p_filmF', 'c']], c: FILM, def: 'black', rib: 'red', tie: ['s', 0, 0, 1.07] },
+  duo: { az: 'İki qat plyonka', ru: 'Плёнка в два слоя', p: 7, g: RW, b: [['p_filmB', 'c'], ['p_tisB', 'i', 0, .95]], f: [['p_tisF', 'i', .055, .97], ['p_filmF', 'c']], c: FILM, def: 'lilac', rib: 'white', tie: ['s', 0, 0, 1.07] },
+  kor: { az: 'Koreya üslubu', ru: 'Корейская', p: 9, g: { ...RW, y0: .44, h: .34, w: 1.0, t: 2.02, gw: .30 }, b: [['p_koraB', 'c'], ['p_korbB', 'l']], f: [['p_korbF', 'l'], ['p_koraF', 'c']], c: FILM, def: 'blush', rib: 'white', st: 1, tie: ['s', 0, 0, 1.0] },
+  ple: { az: 'Plisse', ru: 'Плиссе веером', p: 9, g: { ...RW, w: 1.10, t: 1.92 }, b: [['p_pleB', 'c']], f: [['p_pleF', 'c']], c: FILM, def: 'lilac', rib: 'lilac', tie: ['s', 0, 0, 1.07] },
+  kra: { az: 'Kraft kağız', ru: 'Крафт', p: 5, g: { ...RW, w: .96, t: 1.95 }, b: [['p_kraB', 'c']], f: [['p_kraF', 'c']], c: ['kraft', 'white', 'brown', 'black'], def: 'kraft', rib: 'white', tie: ['s', 0, 0, 1.03] },
+  clr: { az: 'Şəffaf plyonka', ru: 'Прозрачная', p: 5, g: { ...RW, y0: .54, w: .95, t: 1.9, gw: .30 }, b: [['p_clrB', 'c']], f: [['p_clrF', 'c']], c: ['white', 'blush', 'lilac', 'sky'], def: 'white', rib: 'gold', st: 1, tie: ['s', 0, 0, 1.0] },
+  con: { az: 'Konus', ru: 'Кулёк', p: 5, g: { ...RW, y0: .42, zc: 1.02, h: .22, le: 12, R: .47, w: .64, t: 2.26, gw: .34, gr: .62 }, b: [['p_conB', 'c']], f: [['p_conF', 'c']], c: ['sage', 'milk', 'blush', 'kraft', 'lilac', 'black'], def: 'sage', rib: 'gold', tie: ['s', 0, .03, .84] },
+  news: { az: 'Qəzet naxışı', ru: 'Газетный принт', p: 5, g: { ...RW, y0: .42, zc: 1.02, h: .22, le: 12, R: .47, w: .64, t: 2.26, gw: .34, gr: .62 }, b: [['p_newsB', 'c']], f: [['p_newsF', 'c']], c: ['white', 'blush', 'kraft', 'sky'], def: 'blush', rib: 'wine', tie: ['s', 0, .03, .84] },
   bag: { az: 'Çantada', ru: 'В пакете', p: 10, g: { ...RW, y0: .60, w: .93, t: 1.95, gw: .66 }, b: [['p_bagB', 'k', -.52], ['p_filmB', 'c'], ['p_tisB', 'i', 0, .95]], f: [['p_tisF', 'i', .055, .97], ['p_filmF', 'c'], ['p_bagF', 'k', -.52]], c: FILM, def: 'peach', cut: 1 },
-  hat: { az: 'Dairəvi qutu', ru: 'Шляпная коробка', p: 15, g: BOX, b: [['p_hat', 'c'], ['p_band', 'r']], f: [], c: ['blush', 'milk', 'black', 'wine', 'sky', 'sage', 'hot'], def: 'blush', rib: 'white', bow: ['p_bow', 0, .21, .74] },
+  hat: { az: 'Dairəvi qutu', ru: 'Шляпная коробка', p: 15, g: BOX, b: [['p_hat', 'c']], f: [], c: ['blush', 'milk', 'black', 'wine', 'sky', 'sage', 'hot'], def: 'blush', rib: 'white', tie: ['w', 0, .36, .825] },
   mac: { az: 'Makarunlu qutu', ru: 'Коробка с макарунами', p: 28, g: { ...BOX, y0: .27, t: 1.86 }, b: [['p_mac', 'c'], ['p_macs']], f: [], c: ['milk', 'blush', 'mint', 'sky', 'black'], def: 'milk' },
   heart: { az: 'Ürək qutu', ru: 'Коробка-сердце', p: 18, g: { ...BOX, y0: .52, zc: .40, h: .12, le: 0, el: 42, R: .66, hz: 1, w: .92, t: 1.62, gw: .72 }, b: [['p_heart', 'c']], f: [], c: ['black', 'red', 'blush', 'milk'], def: 'black', rib: 'gold', bow: ['p_bow', .43, -.11, .46] },
   oval: { az: 'Oval qutu', ru: 'Овальная коробка', p: 20, g: { ...BOX, y0: .11, zc: .55, h: .40, R: .68, ax: 1.20, ay: .80, w: 1.08, t: 1.45, gw: .98 }, b: [['p_oval', 'c']], f: [], c: ['green', 'wine', 'black', 'blush', 'grey'], def: 'green' },
-  bas: { az: 'Səbət', ru: 'Плетёная корзина', p: 16, g: { ...BOX, y0: .12, zc: .60, h: .40, R: .66, t: 1.86, gw: .72 }, b: [['p_bas', 'c']], f: [], c: ['kraft', 'brown', 'white', 'blush'], def: 'kraft', rib: 'white', bow: ['p_bow', .45, 1.46, .56] },
-  crate: { az: 'Taxta yeşik', ru: 'Деревянный ящик', p: 14, g: { ...BOX, y0: .09, zc: .50, h: .40, R: .66, ax: 1.06, ay: .86, w: .90, t: 1.50, gw: .86 }, b: [['p_crate', 'c']], f: [], c: ['kraft', 'brown', 'white', 'blush'], def: 'kraft', rib: 'lilac', bow: ['p_bow', .40, 1.20, .62] },
-  vase: { az: 'Keramik vaza', ru: 'Керамическая ваза', p: 24, g: { ...BOX, y0: .08, zc: .96, h: .44, R: .66, t: 1.86, gw: .56 }, b: [['p_vase', 'c']], f: [], c: ['milk', 'gold', 'sage', 'grey'], def: 'milk', rib: 'olive', bow: ['p_bow', 0, .58, .62] },
-  pot: { az: 'Dibçək', ru: 'Горшок', p: 12, g: { ...BOX, y0: .10, zc: .86, h: .42, R: .62, t: 1.72, gw: .58 }, b: [['p_pot', 'c']], f: [], c: ['clay', 'milk', 'sage', 'blush', 'black'], def: 'clay', rib: 'gold', bow: ['p_bow', 0, .50, .56] } };
+  bas: { az: 'Səbət', ru: 'Плетёная корзина', p: 16, g: { ...BOX, y0: .12, zc: .60, h: .40, R: .66, t: 1.86, gw: .72 }, b: [['p_bas', 'c']], f: [], c: ['kraft', 'brown', 'white', 'blush'], def: 'kraft', rib: 'white', tie: ['s', .515, 1.25, .46, -.43] },
+  crate: { az: 'Taxta yeşik', ru: 'Деревянный ящик', p: 14, g: { ...BOX, y0: .09, zc: .50, h: .40, R: .66, ax: 1.06, ay: .86, w: .90, t: 1.50, gw: .86 }, b: [['p_crate', 'c']], f: [], c: ['kraft', 'brown', 'white', 'blush'], def: 'kraft', rib: 'lilac', tie: ['s', .6235, 1.10, .42, 0, .75] },
+  vase: { az: 'Keramik vaza', ru: 'Керамическая ваза', p: 24, g: { ...BOX, y0: .08, zc: .96, h: .44, R: .66, t: 1.86, gw: .56 }, b: [['p_vase', 'c']], f: [], c: ['milk', 'gold', 'sage', 'grey'], def: 'milk', rib: 'olive', tie: ['w', 0, .75, .53] },
+  pot: { az: 'Dibçək', ru: 'Горшок', p: 12, g: { ...BOX, y0: .10, zc: .86, h: .42, R: .62, t: 1.72, gw: .58 }, b: [['p_pot', 'c']], f: [], c: ['clay', 'milk', 'sage', 'blush', 'black'], def: 'clay', rib: 'gold', tie: ['w', 0, .66, .672] } };
 const pc = {}, rc = {}; for (const k in PK) { pc[k] = PK[k].def; rc[k] = PK[k].rib }
 const SRC = n => window.INLINE?.[n] || `sprites/${n}.webp`;
-let W = 0, H = 0, D = 1, S = 160, S0 = 160, SH = 3, ws = .6, wsT = .6, Z = 1, Rd = .3, ox = 0, oy = 0, img = {}, fit = {}, items = [], uid = 1, sel = null, wrap = null, cur = null, wrapT = 0, tab = 'c', lastPack = 'duo', foc = 'rose', pfoc = 'duo', hist = [], mode = 'edit', run = 0, now = 0;
+let W = 0, H = 0, D = 1, S = 160, S0 = 160, SH = 3, ws = .6, wsT = .6, Z = 1, Rd = .3, ox = 0, oy = 0, oyT = 0, img = {}, fit = {}, items = [], uid = 1, sel = null, wrap = null, cur = null, wrapT = 0, tab = 'c', lastPack = 'duo', foc = 'rose', pfoc = 'duo', hist = [], mode = 'edit', ready = 0, run = 0, now = 0, tw = 0, rt = 0, rtD = 2.8, ties = 0, tr = .036;   // tw шпагат завязан на столько-то, rt лента, tr радиус пучка у перевязки
 const isHead = i => i.t !== 'gyps' && i.t !== 'euc', nm = (ty, c, v) => c ? `${ty}_${c}_${v}` : `${ty}_${v}`, name = i => nm(i.t, i.c, i.v);
 const lerp = (a, b, k) => a + (b - a) * k, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), io = k => k * k * k * (k * (6 * k - 15) + 10);
 const wait = ms => new Promise(r => setTimeout(r, calm ? ms * .4 : ms)), buzz = n => { try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(n) } catch {} };
@@ -79,15 +80,21 @@ function layout() {
     }
     rs.forEach(i => { if (!i.pin) { i.px = lerp(i.px, i.du, .035); i.py = lerp(i.py, i.dv, .035) } if (N > 1 || i.pin) inside(i, g_, wsT, K[i.t].R) });
   }
-  live.forEach(i => { if (!isHead(i) && i.pin) inside(i, g_, wsT, 0); i.du = i.px; i.dv = i.py });
+  live.forEach((i, k) => { if (!isHead(i) && i.pin) inside(i, g_, wsT, 0); i.du = i.px; i.dv = i.py; i.gt = live.length < 2 ? 0 : Math.sqrt((k + .5) / live.length) * Math.sin(2.39996 * k + .6) });   // gt: место стебля в круглом пучке
 }
+const SW = { rose: .017, scan: .017, peo: .023, hyd: .025, eus: .026, sun: .033, lil: .024, tul: .039, chr: .023, orc: .018, car: .027, gyps: .011, euc: .014 };   // толщина стебля
 // ---------- движение ----------
 const isG = i => !isHead(i), rotOf = i => isG(i) ? Math.atan2(i.du, i.dv * .8 + (count() < 5 && !wrap ? .5 : .02)) : i.du / Math.max(.3, Rd) * .42 * (K[i.t].rot || 1) + (K[i.t].rot ? 0 : Math.sin(i.ph * 7) * .30);
 function step(dt) {
   now += dt;
   const has = count() > 0, tgt = has && wrap && wrap !== 'none' ? wrap : null, g_ = geoOf(), e = 1 - Math.exp(-dt * (calm ? 30 : 4.6));
-  if (cur !== tgt) { if (warm !== tgt) { warm = tgt; dye = tgt ? layers(tgt) : [] } if ((!cur || wrapT <= 0) && !dye.length) { cur = tgt; warm = 0; wrapT = 0; prune() } else wrapT = Math.max(0, wrapT - dt / .34) } else if (cur) wrapT = Math.min(1, wrapT + dt / 1.7);
-  for (const k in G) G[k] += (g_[k] - G[k]) * e; ws += (wsT - ws) * e; Z += (Math.min(1.34, 1.06 / (g_.w * wsT), SH / (g_.t * wsT)) - Z) * e; S = S0 * Z;
+  if (cur !== tgt) { if (warm !== tgt) { warm = tgt; dye = tgt ? layers(tgt) : [] } if ((!cur || wrapT <= 0) && !dye.length) { cur = tgt; warm = 0; wrapT = 0; rt = 0; prune() } else wrapT = Math.max(0, wrapT - dt / .34) } else if (cur) wrapT = Math.min(1, wrapT + dt / 1.7);
+  const land = items.filter(i => i.in > .6 && !i.out), bare = !wrap || wrap === 'none', Q = PK[cur || 'none'];
+  if (land.length < 2 || mode === 'run') tw = Math.max(0, tw - dt / .5); else if (tw > 0 || (bare && !cur && land.length > 2 && (window.TIE?.jute || now > 7))) tw = calm ? 1 : Math.min(1, tw + dt / 2.8);
+  if (cur && cur === tgt && Q.tie && rc[cur] && wrapT > .62) { if (!rt) rtD = mode === 'pack' && ties++ ? 1.9 : 2.8; rt = calm ? 1 : Math.min(1, rt + dt / rtD) }
+  const hug = io(cl(Math.max(tw, Q.st ? rt : 1) * 4)), sr = Math.max(.036, Math.sqrt(land.reduce((q, i) => q + SW[i.t] ** 2, 0) / 3.1)) * (1.45 - .45 * hug); tr += (sr - tr) * e;   // лента затягивается, стебли сжимаются
+  for (const i of items) i.tx += (i.gt * (tr - SW[i.t] / 2) - i.tx) * e;
+  oy += (oyT - oy) * e; for (const k in G) G[k] += (g_[k] - G[k]) * e; ws += (wsT - ws) * e; Z += (Math.min(1.34, 1.06 / (g_.w * wsT), SH / (g_.t * wsT)) - Z) * e; S = S0 * Z;
   for (const i of items) if (!i.out) [i.gx, i.gy] = proj(i.du, i.dv);
   for (const i of items) {
     if (i.fly) {       // полёт по дуге: вверх из вазы, над букетом, мягко вниз на место
@@ -116,15 +123,20 @@ function fitted(n) {   // каждый спрайт один раз уменьш
   const q = n.split('_'), k = Math.min(1, S0 * 1.36 * D * (K[q[0] === 'st' ? q[1] : q[0]]?.k || 1.02) * 1.08 / m.ppu), c = document.createElement('canvas'); c.width = Math.round(m.w * k); c.height = Math.round(m.h * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height); return fit[n] = { c, k };
 }
 const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16) / 255);
+const LUT = {};
+function stain(x, w, h, hex) {
+  const [F, up] = LUT[hex] ||= (() => { const T_ = rgb(hex), dark = Math.max(...T_) < .35 ? 1 : 0; return [T_.map(t_ => Float32Array.from({ length: 256 }, (_, L) => Math.min(1.06, Math.pow(t_, .90 + (1 - L / 255) * .62) * 1.02))), Float32Array.from({ length: 256 }, (_, L) => dark * Math.max(0, L / 255 - .72) * 190)] })(), d = x.getImageData(0, 0, w, h), a = d.data;
+  for (let i = 0; i < a.length; i += 4) if (a[i + 3]) { const L = (a[i] * 77 + a[i + 1] * 151 + a[i + 2] * 28) >> 8; a[i] = a[i] * F[0][L] + up[L]; a[i + 1] = a[i + 1] * F[1][L] + up[L]; a[i + 2] = a[i + 2] * F[2][L] + up[L] } x.putImageData(d, 0, 0);
+}
 function dyed(n, hex, small) { // нейтральный спрайт красим: в тени цвет гуще, на чёрном остаются блики
   const key = n + hex; if (!small && tint[key]) return tint[key]; const m = M[n], src = small ? tinyOf(n)?.c : img[n]; if (!m || !(src?.naturalWidth || src?.width)) return null;
   const k = small ? tiny[n].k : Math.min(1, S0 * 1.36 * D / m.ppu), c = document.createElement('canvas'); c.width = Math.round(m.w * k); c.height = Math.round(m.h * k); const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height);
-  if (hex) { const T_ = rgb(hex), dark = Math.max(...T_) < .35 ? 1 : 0, F = T_.map(t_ => Float32Array.from({ length: 256 }, (_, L) => Math.min(1.06, Math.pow(t_, .90 + (1 - L / 255) * .62) * 1.02))), up = Float32Array.from({ length: 256 }, (_, L) => dark * Math.max(0, L / 255 - .72) * 190), d = x.getImageData(0, 0, c.width, c.height), a = d.data;
-    for (let i = 0; i < a.length; i += 4) if (a[i + 3]) { const L = (a[i] * 77 + a[i + 1] * 151 + a[i + 2] * 28) >> 8; a[i] = a[i] * F[0][L] + up[L]; a[i + 1] = a[i + 1] * F[1][L] + up[L]; a[i + 2] = a[i + 2] * F[2][L] + up[L] } x.putImageData(d, 0, 0) }
+  if (hex) stain(x, c.width, c.height, hex);
   return small ? { c, k } : tint[key] = { c, k };
 }
 let dye = [], jobs = [], warm = 0, tiny = {}, TH = {};   // тяжёлое делаем по одному за кадр, чтобы ничего не замирало
-const layers = k => [...PK[k].b, ...PK[k].f, ...(PK[k].bow && rc[k] ? [[PK[k].bow[0], 'r']] : [])].map(([n, r]) => [n, hue(k, r)]);
+const ends = q => ['B', 'F'].map(e => `p_t${q.tie[0]}${e}`).filter(n => M[n]);
+const layers = k => [...PK[k].b, ...PK[k].f, ...(PK[k].bow && rc[k] ? [[PK[k].bow[0], 'r']] : []), ...(PK[k].tie && rc[k] ? ends(PK[k]).map(n => [n, 'r']) : [])].map(([n, r]) => [n, hue(k, r)]);
 const chores = () => { if (dye.length) dyed(...dye.shift()); else jobs.shift()?.() };
 function tinyOf(n) {   // маленькая копия спрайта для миниатюр
   if (tiny[n]) return tiny[n]; const m = M[n], src = img[n]; if (!m || !src?.naturalWidth) return null; const k = .28, c = document.createElement('canvas'); c.width = Math.round(m.w * k); c.height = Math.round(m.h * k); const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height); return tiny[n] = { c, k };
@@ -148,6 +160,23 @@ function bloomHead(i, sway) {
 function part(n, col, dx, dy, sc, a, rot = 0, slide = 0) {
   const m = M[n], F = dyed(n, col); if (!F || a <= 0) return; const k = S * ws / m.ppu * sc; g.save(); g.translate(X(dx * ws), Y((G.y0 + dy) * ws) + slide); g.rotate(rot); g.scale(k, k); g.globalAlpha = a; g.drawImage(F.c, -m.foot[0], -m.foot[1], m.w, m.h); g.restore();
 }
+// ---------- лента и шпагат: кадры из Blender. B проходит за стеблями, F перед ними ----------
+const REEL = { s: 'satin', j: 'jute', w: 'wide' }, reel = {}, cnv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return c };
+const soft = (src, w, h) => { const c = cnv(Math.ceil(w / 7), Math.ceil(h / 7)), x = c.getContext('2d'); x.drawImage(src, 0, 0, c.width, c.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#1d1430'; x.fillRect(0, 0, c.width, c.height); return c };
+function shot(kd, e, p, hex) {   // кадр номер p: заранее распаковываем следующие, держим только нужные
+  const T_ = window.TIE[REEL[kd]], L = T_[e === 'F' ? 'f' : 'b'], i = Math.min(L.length - 1, Math.floor(p * L.length)), r = reel[kd + e] ||= { im: {}, i: -1 };
+  for (let j = i; j < Math.min(L.length, i + 8); j++) if (L[j] && !r.im[j]) { const m = r.im[j] = new Image(); m.src = 'data:image/webp;base64,' + L[j][4]; m.decode?.().catch(() => {}) }
+  for (const j in r.im) if (j < i - 1 || j > i + 8) delete r.im[j];
+  if (r.i !== i || r.hex !== hex) { const q = L[i], m = r.im[i]; if (!q) Object.assign(r, { i, hex, m: null }); else if (m.complete && m.naturalWidth) { const [w, h, x, y] = q; let c = m; if (hex) { c = r.c ||= cnv(1, 1); c.width = w; c.height = h; const t_ = c.getContext('2d', { willReadFrequently: true }); t_.drawImage(m, 0, 0); stain(t_, w, h, hex) } Object.assign(r, { i, hex, m: { w, h, foot: [x, y], ppu: T_.ppu }, src: c, sh: e === 'F' ? soft(c, w, h) : null }) } }
+  return r.m && r;
+}
+function knot(e, q, p, hex, a) {
+  if (p <= 0 || a <= 0) return; const [kd, dx, dy, k0, rot = 0, sx = 1] = q, n = `p_t${kd}${e}`; let r;
+  if (p < 1 && window.TIE?.[REEL[kd]]) r = shot(kd, e, p, hex); else if (M[n]) { const F = dyed(n, hex); if (F) r = { m: M[n], src: F.c, sh: e === 'F' ? F.sh ||= soft(F.c, F.c.width, F.c.height) : null }; if (p < 1) a *= cl(p * 5) } if (!r) return;
+  const m = r.m, k = S / m.ppu * (k0 ? k0 * ws : (tr + .003) / .092); g.save(); g.translate(X(dx * ws), Y((G.y0 + dy) * ws)); g.rotate(rot); g.scale(k * sx, k); g.globalAlpha = a;
+  if (r.sh) { g.globalCompositeOperation = 'source-atop'; g.globalAlpha = a * .42; g.drawImage(r.sh, -m.foot[0] - 3, -m.foot[1] + .022 * m.ppu, m.w + 6, m.h); g.globalCompositeOperation = 'source-over'; g.globalAlpha = a }
+  g.drawImage(r.src, -m.foot[0], -m.foot[1], m.w, m.h); g.restore();
+}
 const mixHex = (h, k) => '#' + rgb(h).map(c => Math.round((c + (1 - c) * k) * 255).toString(16).padStart(2, '0')).join('');
 const hue = (id, role) => role === 'c' ? C[pc[id]][0] : role === 'r' ? C[rc[id]][0] : role === 'i' ? '#fffdfc' : role === 'k' ? '#fbf9fa' : role === 'l' ? (pc[id] === 'black' ? '#4a464e' : mixHex(C[pc[id]][0], .45)) : null;
 const spring = k => k >= 1 ? 1 : 1 - Math.exp(-6 * k) * Math.cos(7.5 * k);
@@ -155,16 +184,21 @@ function draw() {
   g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
   const P_ = PK[cur || 'none'], p1 = cl(wrapT / .5), p2 = cl((wrapT - .22) / .5), p3 = cl((wrapT - .62) / .38), br = calm || P_.g.y0 < .3 ? 0 : (Math.sin(now * .8) * .004 + gust(0) * .006), low = P_.g.y0 < .3;
   g.save(); g.translate(X(0), Y(0)); g.rotate(br); g.translate(-X(0), -Y(0));
+  const TJ = ['j', 0, 0, 0], ja = 1 - cl(wrapT * 4), rib = cur && P_.tie && rc[cur] ? hue(cur, 'r') : 0; if (rib) knot('B', P_.tie, rt, rib, cl(p3 * 4)); knot('B', TJ, tw, null, ja);
   if (cur) P_.b.forEach(([n, r, dy = 0, k = 1]) => part(n, hue(cur, r), 0, dy, k * lerp(low ? .94 : .82, 1, io(p1)), cl(p1 * 2.4), 0, (1 - io(p1)) * S * .45));
   const top = [], gr = [], hd = []; for (const i of items) (i.in < .02 ? top : isG(i) && !i.pin ? gr : hd).push(i);
   const z = i => (i.drag || (i.fly && i.fly.t < .5 && !i.out)) ? 9 : -i.y + (i.b < 1 ? .02 : 0); gr.sort((a, b) => b.dv - a.dv || a.id - b.id); hd.sort((a, b) => z(a) - z(b) || a.id - b.id);
-  const sw = i => calm ? 0 : Math.sin(now * 1.15 + i.ph) * .012 + gust(i.x) * (.022 + .012 * Math.sin(now * 3.1 + i.ph)), al = P_.st ? 1 : 1 - io(cl(wrapT * 2.2)), jute = cl((items.filter(i => i.in > .6).length - 1) / 2) * (1 - cl(wrapT * 4)) * (wrap && wrap !== 'none' && cur ? .5 : 1);
+  const sw = i => calm ? 0 : Math.sin(now * 1.15 + i.ph) * .012 + gust(i.x) * (.022 + .012 * Math.sin(now * 3.1 + i.ph)), al = P_.st ? 1 : 1 - io(cl(wrapT * 2.2));
   [...gr, ...hd].forEach(i => stem(i, sw(i), Math.max(al, i.drag ? 1 : 0, 1 - i.in)));
-  if (jute > 0) part('p_jute', null, 0, 0, .62, jute);
+  knot('F', TJ, tw, null, ja);
   gr.forEach(i => bloomHead(i, sw(i))); hd.forEach(i => bloomHead(i, sw(i)));
-  if (cur) { P_.f.forEach(([n, r, dy = 0, k = 1]) => part(n, hue(cur, r), 0, dy, k * lerp(.88, 1, io(p2)), cl(p2 * 2.4), 0, (1 - io(p2)) * S * .45)); if (P_.bow && rc[cur]) { const [n, x, y, k] = P_.bow; part(n, hue(cur, 'r'), x, y, (.25 + .75 * spring(p3)) * k, cl(p3 * 4), (1 - spring(p3)) * -.12) } }
+  if (cur) { P_.f.forEach(([n, r, dy = 0, k = 1]) => part(n, hue(cur, r), 0, dy, k * lerp(.88, 1, io(p2)), cl(p2 * 2.4), 0, (1 - io(p2)) * S * .45)); if (P_.bow && rc[cur]) { const [n, x, y, k] = P_.bow; part(n, hue(cur, 'r'), x, y, (.25 + .75 * spring(p3)) * k, cl(p3 * 4), (1 - spring(p3)) * -.12) } if (rib) knot('F', P_.tie, rt, rib, cl(p3 * 4)) }
   if (sel && hd.concat(gr).includes(sel) && !sel.drag) { g.beginPath(); g.arc(X(sel.x), Y(sel.y), S * K[sel.t].R * 1.16, 0, 7); g.strokeStyle = '#fff'; g.lineWidth = 4; g.stroke(); g.strokeStyle = '#4b3a8c'; g.lineWidth = 1.8; g.stroke() }
-  top.forEach(i => { stem(i, 0, 1); bloomHead(i, 0) }); g.restore(); light();
+  top.forEach(i => { stem(i, 0, 1); bloomHead(i, 0) }); g.restore(); if (!shoot) light();
+}
+let shoot = 0;
+function photo(w, h) {  // снимок букета на прозрачном фоне, крупно: из него складывается фото от магазина
+  const c = document.createElement('canvas'), was = [g, S, ox, oy, W, H, D]; c.width = w; c.height = h; g = c.getContext('2d'); S = Math.min(w * .90 / (2 * Math.max(G.w, 1.02) * ws), h * .90 / (G.t * ws)); ox = w / 2; oy = h * .95; W = w; H = h; D = 1; shoot = 1; try { draw() } finally { shoot = 0; [g, S, ox, oy, W, H, D] = was } return c;
 }
 // ---------- свет и тень ----------
 let leaf = null; const sh = $('sh'), q = sh.getContext('2d');
@@ -184,13 +218,14 @@ let last = 0; const perf = window.__perf = [];
 function frame(ts) { const dt = Math.min(.25, (ts - last) / 1000 || .016); if (last) { perf.push(ts - last); if (perf.length > 600) perf.shift() } last = ts; for (let n = Math.ceil(dt / .012), k = 0; k < n; k++) step(dt / n); if (aim) spin(dt); chores(); draw(); requestAnimationFrame(frame) }
 function size() {
   W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, 3, Math.sqrt(4.2e6 / (W * H))); cv.width = Math.round(W * D); cv.height = Math.round(H * D); sh.width = Math.ceil(W / 6); sh.height = Math.ceil(H / 6); tray();
-  const r = stage.getBoundingClientRect(); S0 = Math.min(r.width / 2.12, r.height / 2.05); SH = (r.height - 14) / S0; S = S0 * Z; ox = r.left + r.width / 2; oy = r.bottom - 8 - Math.max(0, r.height - S0 * 2.3) * .3; SH -= (r.bottom - 8 - oy) / S0; prep();
+  const r = stage.getBoundingClientRect(), h = mode === 'order' ? H * .58 : r.height; S0 = Math.min(r.width / 2.12, h / 2.05); place(); oy = oyT; S = S0 * Z; prep();
 }
+function place() { const r = stage.getBoundingClientRect(); ox = r.left + r.width / 2; oyT = r.bottom - 8 - Math.max(0, r.height - S0 * 2.3) * .3; const o = mode === 'order'; SH = (r.height - 14 - (r.bottom - 8 - oyT)) / S0 * (o ? .90 : 1); if (o) oyT -= 6 }   // букет сам плавно перейдёт на новое место и размер
 // ---------- действия ----------
 const ser = () => ({ w: wrap, lp: lastPack, pc: { ...pc }, rc: { ...rc }, i: items.filter(i => !i.out).map(({ id, t, c, v, o, pin }) => ({ id, t, c, v, o, pin })) });
 const snap = () => { hist.push(JSON.stringify(ser())); if (hist.length > 40) hist.shift(); ui() };
 let ord = 1;
-const make = (ty, c, x, y, s) => ({ id: uid++, t: ty, c, v: Math.floor(ord * 1.7) % K[ty].nv, o: ord++, x, y, gx: x, gy: y, du: 0, dv: 0, vx: 0, vy: 0, r: 0, s, a: 1, in: 0, b: 1, ph: ord * 1.9 % 6.3, tx: Math.sin(ord * 2.4) * .032, cut: .20 + (ord * 37 % 10) / 90 });
+const make = (ty, c, x, y, s) => ({ id: uid++, t: ty, c, v: Math.floor(ord * 1.7) % K[ty].nv, o: ord++, x, y, gx: x, gy: y, du: 0, dv: 0, vx: 0, vy: 0, r: 0, s, a: 1, in: 0, b: 1, ph: ord * 1.9 % 6.3, tx: 0, gt: 0, cut: .20 + (ord * 37 % 10) / 90 });
 function fromVase(ty) { const e = $('t_' + ty).firstChild, r = e.getBoundingClientRect(), m = M[headOf(ty)], x0 = r.left + m.head[0] * r.height / m.h, far = x0 < 20 || x0 > W - 20, k = (far ? e.offsetHeight : r.height) / m.h, b = $('tray').getBoundingClientRect();
   if (far) return { x: 0, y: (oy - b.top - b.height / 2) / S, s: k * m.ppu / S / K[ty].k, late: .36 };   // цветок за краем: карусель сначала докрутится до него
   return { x: (x0 - ox) / S, y: (oy - r.top - m.head[1] * k) / S, s: k * m.ppu / S / K[ty].k } }
@@ -223,7 +258,7 @@ async function auto(k) {
   if (P.e) { const r2 = mk.filter(isHead); say_('swap'); await swap(r2[1], r2[9]); if (!ok()) return; await wait(300) }
   if (ok()) finish(k);
 }
-function finish(k) { const P = PLAN[k]; wrap = lastPack = P.w; pc[P.w] = P.c; rc[P.w] = P.r; layout(); mode = 'edit'; say(PK[P.w].g.y0 < .3 ? t().say.box : t().say.wrap); items.forEach(i => { if (!i.fly) i.vx -= i.x * .5 }); buzz([10, 60, 14]); ui(true); const id = run; setTimeout(() => { if (id === run) { say(t().say.done); setTimeout(() => id === run && ui(), 2600) } }, 2100) }
+function finish(k) { const P = PLAN[k]; wrap = lastPack = P.w; pc[P.w] = P.c; rc[P.w] = P.r; layout(); mode = 'edit'; say(PK[P.w].g.y0 < .3 ? t().say.box : t().say.wrap); items.forEach(i => { if (!i.fly) i.vx -= i.x * .5 }); buzz([10, 60, 14]); ui(true); const id = run; setTimeout(() => { if (id === run) { say(t().say.done); setTimeout(() => id === run && ui(), 2600) } }, PK[P.w].tie && !calm ? 4300 : 2100) }
 let occ = 0;
 function skip() { run++; const P = PLAN[occ], have = {}, key = q => q.join(); items.filter(i => !i.out).forEach(i => { const q = key(i.c ? [i.t, i.c] : [i.t]); have[q] = (have[q] || 0) + 1 });
   [P.h, ...P.a, ...Array(P.e).fill(['euc']), ...Array(P.g).fill(['gyps'])].forEach(q => { const n = key(q); if (have[n] > 0) have[n]--; else put(q[0], q[1], { d: .8 }) }); finish(occ) }
@@ -242,11 +277,12 @@ function paint(k, h) {
   const e = document.createElement('canvas'), w = 104, d = Math.min(D, 2), P_ = PK[k], q = P_.g, z = Math.min(w / 2 / q.w, h / q.t) * .98; e.width = w * d; e.height = h * d; e.style.cssText = `position:absolute;width:${w}px;height:${h}px;left:calc(50% - ${w / 2}px);top:0`;
   const x = e.getContext('2d', { willReadFrequently: true }); x.setTransform(d, 0, 0, d, w * d / 2, (h / 2 + q.t * z / 2) * d); x.imageSmoothingQuality = 'high';
   const lay = (n, col, dx, dy, sc) => { const m = M[n]; if (!m) return; const s = z / m.ppu * sc, F = dyed(n, col, 1); if (F) x.drawImage(F.c, dx * z - m.foot[0] * s, -(q.y0 + dy) * z - m.foot[1] * s, m.w * s, m.h * s) };
-  P_.b.forEach(([n, r, dy = 0, q_ = 1]) => lay(n, hue(k, r), 0, dy, q_)); const f = q.R / .70;
-  if (P_.st) for (let a = -4; a < 5; a++) { const m = M.st_rose_0, { c, k: j } = tinyOf('st_rose_0'), y = m.head[1] + m.ppu * .7; x.save(); x.translate(0, -q.y0 * z); x.rotate(a * .085); x.drawImage(c, (m.foot[0] - 14) * j, y * j, 28 * j, 300 * j, -.022 * z, -.42 * z, .045 * z, .95 * z); x.restore() }
-  if (k === 'none') lay('p_jute', null, 0, 0, .62);
+  const tie = P_.tie && rc[k] ? P_.tie : k === 'none' ? ['j', 0, 0, 0] : 0, tl = e => { const n = `p_t${tie[0]}${e}`; if (!tie || !M[n]) return; const [, X_, Y_, s0, rot = 0, sx = 1] = tie; x.save(); x.translate(X_ * z, -(q.y0 + Y_) * z); x.rotate(rot); x.scale(sx, 1); x.translate(0, q.y0 * z); lay(n, k === 'none' ? null : hue(k, 'r'), 0, 0, s0 || .76); x.restore() };
+  tl('B'); P_.b.forEach(([n, r, dy = 0, q_ = 1]) => lay(n, hue(k, r), 0, dy, q_)); const f = q.R / .70;
+  if (P_.st) for (let a = -4; a < 5; a++) { const m = M.st_rose_0, { c, k: j } = tinyOf('st_rose_0'), y = m.head[1] + m.ppu * .7; x.save(); x.translate(a * .0115 * z, -q.y0 * z); x.rotate(a * .085); x.drawImage(c, (m.foot[0] - 14) * j, y * j, 28 * j, 300 * j, -.022 * z, -.42 * z, .045 * z, .95 * z); x.restore() }
+  if (k === 'none') tl('F');
   MINI.map(([u, v, n]) => [...projG(q, 1, u * f * q.ax, v * f * q.ay), n]).sort((a, b) => b[1] - a[1]).forEach(([X_, Y_, n]) => { const m = M[n], s = z / m.ppu * 1.32 * f * K[n.split('_')[0]].k; x.drawImage(tinyOf(n).c, X_ * z - m.head[0] * s, -Y_ * z - m.head[1] * s, m.w * s, m.h * s) });
-  P_.f.forEach(([n, r, dy = 0, q = 1]) => lay(n, hue(k, r), 0, dy, q)); if (P_.bow && rc[k]) { const [n, X_, Y_, s] = P_.bow; lay(n, hue(k, 'r'), X_, Y_, s) }
+  P_.f.forEach(([n, r, dy = 0, q = 1]) => lay(n, hue(k, r), 0, dy, q)); if (P_.bow && rc[k]) { const [n, X_, Y_, s] = P_.bow; lay(n, hue(k, 'r'), X_, Y_, s) } if (k !== 'none') tl('F');
   return e;
 }
 const cell = k => $((mode === 'pack' ? 'p_' : 't_') + k), swapTray = () => { aim = null; $('app').classList.toggle('pk', mode === 'pack'); tray(); if (!calm) $('tray').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }) };
@@ -267,6 +303,7 @@ function rail() {      // глубина: чем дальше от середи�
   else if (ty !== foc) { foc = ty; if (mode === 'edit') { sel = null; ui() } }
 }
 function ui(keep) {
+  if (mode === 'order') { Order.show(); return }
   document.documentElement.lang = lang; $('h').textContent = t().title; $('undo').disabled = !hist.length || mode === 'run'; $('clear').disabled = !count() || mode === 'run'; $('lang').textContent = lang === 'az' ? 'RU' : 'AZ'; $('undo').ariaLabel = t().undo; $('a1').textContent = t().about; $('a2').textContent = t().by; $('ok').textContent = t().ok; $('clear').ariaLabel = t().clear;
   const n = count(), pk = mode === 'pack', dots = (o, on, a) => Object.keys(o).map(c => `<button class="dot" data-${a}="${c}" aria-label="${C[c] ? C[c][lang === 'az' ? 1 : 2] : c}" aria-pressed="${c === on}" style="--c:${o[c]}"><i></i></button>`).join('');
   if (!n && pk) { flowers(); return } const ty = sel ? sel.t : foc, q = PK[pfoc], pal = L => Object.fromEntries(L.map(c => [c, C[c][0]])), rt = pk && tab === 'r' && q.rib;
@@ -275,23 +312,29 @@ function ui(keep) {
   const tb = (k, w, c) => `<button data-t="${k}" aria-pressed="${(rt ? 'r' : 'c') === k}"><i style="--c:${c}"></i>${w}</button>`;
   $('bar').innerHTML = mode === 'run' ? `<button data-a="skip">${t().skip}</button>` : mode === 'ask' ? t().occ.map((o, k) => `<button class="main" data-o="${k}">${o}</button>`).join('') + `<button data-a="back" aria-label="${t().back}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`
     : pk ? (q.c && q.rib ? tb('c', t().color, C[pc[pfoc]][0]) + tb('r', t().rib, C[rc[pfoc]][0]) : '') + `<button class="main" data-a="done">${t().done}</button>`
-    : sel ? `<button data-a="del">${t().del}</button>` : `<button class="main" data-a="ask">${t().ai}</button>` + (n ? `<button data-a="wrap">${wrap ? t().pack : t().wrap}</button>` : '');
+    : sel ? `<button data-a="del">${t().del}</button>` : n && (wrap || ready) ? `<button data-a="ask" class="wand" aria-label="${t().ai}"><svg viewBox="0 0 24 24"><path d="M4 20 14 10M16 3v4M14 5h4M19 10v3M17.5 11.5h3M9 4v3M7.5 5.5h3"/></svg></button><button data-a="wrap">${t().pack}</button><button class="main" data-a="buy">${t().buy}</button>` : `<button class="main" data-a="ask">${t().ai}</button>` + (n ? `<button data-a="wrap">${wrap ? t().pack : t().wrap}</button>` : '');
   $('bar').className = mode; $('tray').classList.toggle('dim', mode === 'ask' || !!sel); $('empty').textContent = t().hint; $('empty').classList.toggle('off', !!n || mode !== 'edit');
   if (mode !== 'run' && !keep) say(sel ? t().edit : n ? t().sum(n, items.filter(i => !i.out).reduce((s, i) => s + K[i.t].p, wrap ? PK[wrap].p : 0)) : '');
 }
 $('bar').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { a, o, t: tb } = b.dataset;
   if (tb) { tab = tb; $('pn').querySelector('span').scrollLeft = 0 } else if (o) { occ = +o; mode = 'edit'; auto(occ); return } else if (a === 'skip') { skip(); return } else if (a === 'ask') { mode = 'ask'; sel = null } else if (a === 'back') mode = 'edit'
-  else if (a === 'del') { snap(); drop(sel); sel = null } else if (a === 'wrap') { packs(); return } else if (a === 'done') { flowers(); return } ui() };
+  else if (a === 'del') { snap(); drop(sel); sel = null } else if (a === 'wrap') { packs(); return } else if (a === 'done') { ready = 1; flowers(); return } else if (a === 'buy') { order(); return } ui() };
 $('pn').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { c, p, k, r } = b.dataset; if (c) { snap(); sel.c = c; sel.b = 0; push(sel) } else if (p) { snap(); pc[pfoc] = p; thumb(pfoc); buzz(6) } else if (r) { snap(); rc[pfoc] = r; thumb(pfoc); buzz(6) } else if (k) { pick[foc] = k; face(foc); rail(); if (!calm) $('t_' + foc).firstChild.animate([{ scale: .86 }, { scale: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }) } ui(); $('pn').querySelector(`[aria-pressed=true]`)?.focus({ preventScroll: true }) };
 $('tray').onscroll = () => { if (!aim) rail() }; $('tray').onwheel = () => { if (aim) free() };
 $('info').onclick = () => $('about').showModal(); $('about').onclick = e => { if (e.target.id === 'about' || e.target.id === 'ok') $('about').close() };
 $('undo').onclick = () => { if (hist.length) { run++; restore(hist.pop()) } };
-$('clear').onclick = () => { snap(); run++; items.forEach(drop); wrap = null; sel = null; if (mode === 'pack') flowers(); ui() };
+$('clear').onclick = () => { snap(); run++; items.forEach(drop); wrap = null; ready = 0; sel = null; if (mode === 'pack') flowers(); ui() };
 $('lang').onclick = () => { lang = lang === 'az' ? 'ru' : 'az'; try { localStorage.fcLang = lang } catch {} tray(); ui() };
+// ---------- заказ (order.js): букет остаётся живым наверху, форма под ним ----------
+function order() { mode = 'order'; sel = null; run++; $('app').classList.remove('pk'); $('app').classList.add('ord'); Order.open({ price: cost(), n: count(), types: [...new Set(items.filter(i => !i.out).map(name))], has: ty => items.some(i => i.t === ty && !i.out), tie: !!(wrap && rc[wrap]), state: JSON.stringify(ser()) }); place() }
+const cost = () => items.filter(i => !i.out).reduce((s, i) => s + K[i.t].p, wrap ? PK[wrap].p : 0);
+window.FC = { get lang() { return lang }, src: SRC, meta: M, photo, place, buzz, calm, layout,
+  add: (ty, n) => { for (let k = 0; k < n && count() < MAX; k++) { const i = make(ty, null, 0, 1, 1); i.in = 1; i.b = 1; items.push(i); layout(); [i.x, i.y] = [i.gx, i.gy] = proj(i.du, i.dv) } }, ribbon: () => { if (cur && rc[cur]) rc[cur] = RIB[(RIB.indexOf(rc[cur]) + 1) % RIB.length] },
+  close: (state, fresh) => { mode = 'edit'; $('app').classList.remove('ord', 'ph'); if (state) { restore(state) } if (fresh) { items.forEach(drop); wrap = null; ready = 0 } place(); tray(); ui() } };
 let P = null; const at = e => ({ x: (e.clientX - ox) / S, y: (oy - e.clientY) / S });
 $('tray').onclick = e => { const b = e.target.closest('button'); if (b && e.detail === 0 && mode === 'pack') { snap(); focus(b.id.slice(2)); choose(b.id.slice(2)); ui(); return } if (b && e.detail === 0 && mode !== 'run') { snap(); put(b.id.slice(2), pick[b.id.slice(2)]) } };   // клавиатура
 $('tray').onpointerdown = e => { const b = e.target.closest('button'); if (!b || mode === 'run') return; if (aim) free(); if (mode === 'pack') { P = { pk: b.id.slice(2), x: e.clientX, y: e.clientY, id: e.pointerId, ms: e.pointerType === 'mouse', sl: $('tray').scrollLeft }; return } mode = 'edit'; sel = null; P = { ty: b.id.slice(2), x: e.clientX, y: e.clientY, id: e.pointerId, ms: e.pointerType === 'mouse', sl: $('tray').scrollLeft }; ui() };
-stage.onpointerdown = e => { if (mode === 'run') return; const p = at(e); const hit = items.filter(i => !i.out && !i.fly && Math.hypot(i.x - p.x, i.y - p.y) < K[i.t].R * 1.05 + .02).sort((a, b) => (isHead(b) - isHead(a)) || Math.hypot(a.x - p.x, a.y - p.y) / K[a.t].R - Math.hypot(b.x - p.x, b.y - p.y) / K[b.t].R)[0]; if (hit) flowers();
+stage.onpointerdown = e => { if (mode === 'run' || mode === 'order') return; const p = at(e); const hit = items.filter(i => !i.out && !i.fly && Math.hypot(i.x - p.x, i.y - p.y) < K[i.t].R * 1.05 + .02).sort((a, b) => (isHead(b) - isHead(a)) || Math.hypot(a.x - p.x, a.y - p.y) / K[a.t].R - Math.hypot(b.x - p.x, b.y - p.y) / K[b.t].R)[0]; if (hit) flowers();
   if (hit) P = { it: hit, x: e.clientX, y: e.clientY, dx: hit.x - p.x, dy: hit.y - p.y, id: e.pointerId }; else if (mode === 'pack') return; else { sel = null; mode = 'edit'; const w = G.w * ws; if (wrap && Math.abs(p.x) < w * .8 && p.y > 0 && p.y < G.t * ws) packs(); else ui() } };
 let lx = 0, ly = 0;
 addEventListener('pointermove', e => { const bx = (e.clientX - lx) / S, by = (ly - e.clientY) / S; lx = e.clientX; ly = e.clientY;
@@ -305,11 +348,12 @@ const up = e => { if (!P || e.pointerId !== P.id) return; const q = P; P = null;
   [d.x, d.y] = unproj(d.x, d.y);
   i.pin = { x: d.x, y: d.y }; layout(); if (q.nw) { i.in = 0; fly(i, .05, .5, .04) } else push(i); buzz(10); sel = null; ui() };
 addEventListener('pointerup', up); addEventListener('pointercancel', up); $('tray').oncontextmenu = e => e.preventDefault();
-window.__fc = { get items() { return items }, get wrapT() { return wrapT }, get mode() { return mode }, get sel() { return sel }, get wrap() { return wrap }, get cur() { return cur }, get pc() { return pc }, get rc() { return rc }, get pfoc() { return pfoc }, get ws() { return ws }, PK, K, packs, choose, flowers, get foc() { return foc }, get geo() { return { S, ox, oy, D } }, auto, skip };
+window.__fc = { get items() { return items }, get wrapT() { return wrapT }, get tw() { return tw }, set tw(v) { tw = v }, get rt() { return rt }, set rt(v) { rt = v }, get tied() { const q = PK[cur || 'none']; return cur ? !q.tie || !rc[cur] || rt === 1 : tw === 1 || count() < 3 }, get mode() { return mode }, get sel() { return sel }, get wrap() { return wrap }, get cur() { return cur }, get pc() { return pc }, get rc() { return rc }, get pfoc() { return pfoc }, get ws() { return ws }, PK, K, packs, choose, flowers, get foc() { return foc }, get geo() { return { S, ox, oy, D } }, auto, skip };
 // ---------- загрузка ----------
+(async () => { for (const k of ['jute', 'satin', 'wide']) if (!window.TIE?.[k]) await new Promise(r => { const e = document.createElement('script'); e.src = `tie/${k}.js`; e.onload = e.onerror = r; document.head.append(e) }) })();   // кадры завязывания грузим по очереди, пока человек собирает
 (async () => { ui(); $('wait').firstChild.textContent = t().wait; const L = []; for (const n in M) { L.push(n); if (M[n].sh) L.push(n + '_s') } let d = 0;
   await Promise.all(L.map(async n => { const i = new Image(); i.src = SRC(n); try { await i.decode() } catch { await new Promise(r => { i.onload = i.onerror = r; if (i.complete) r() }) } img[n] = i; $('pr').value = ++d / L.length }));
-  size(); addEventListener('resize', size); $('wait').classList.add('off'); requestAnimationFrame(frame); setTimeout(() => { for (const n of new Set([...Object.values(PK).flatMap(q => [...q.b, ...q.f, ...(q.bow ? [q.bow] : [])].map(l => l[0])), ...MINI.map(q => q[2]), 'st_rose_0', 'p_jute'])) jobs.push(() => tinyOf(n)) }, 3200);
+  size(); addEventListener('resize', size); $('wait').classList.add('off'); requestAnimationFrame(frame); setTimeout(() => { for (const n of new Set([...Object.values(PK).flatMap(q => [...q.b, ...q.f, ...(q.bow ? [q.bow] : []), ...(q.tie ? ends(q).map(n => [n]) : [])].map(l => l[0])), ...MINI.map(q => q[2]), 'st_rose_0', 'p_tjF', 'p_tjB'])) jobs.push(() => tinyOf(n)) }, 3200);
   // открываем уже начатым: маленький букет, который можно продолжать; после обновления страницы возвращаем свой
   const hot = window.claude?.hot; hot?.snapshot?.(ser);
   const start = async d => { if (d?.i?.length) return restore(JSON.stringify(d)); for (const q of [['euc'], ['euc'], ['peo', 'pink'], ['rose', 'white'], ['rose', 'lilac'], ['peo', 'white'], ['euc'], ['rose', 'pink'], ['chr', 'white'], ['gyps'], ['rose', 'lilac'], ['rose', 'white'], ['euc'], ['rose', 'pink'], ['gyps']]) { put(q[0], q[1], { d: 1.3 }); await wait(140) } focus('peo'); ui() }; hot?.ready ? hot.ready(start) : start(hot?.data) })();
